@@ -1,30 +1,51 @@
 package controllers
 
 import (
+	"context"
 	"encoding/json"
 	"net/http"
 
 	"mini-ecommerce-backend/entity"
 	"mini-ecommerce-backend/services"
+
+	"github.com/aws/aws-lambda-go/events"
 )
 
 // POST /cart
-func AddToCart(w http.ResponseWriter, r *http.Request) {
+func AddToCart(
+	ctx context.Context,
+	req events.APIGatewayProxyRequest,
+) (events.APIGatewayProxyResponse, error) {
+
 	var item entity.CartItem
 
-	err := json.NewDecoder(r.Body).Decode(&item)
+	// Parse request body
+	err := json.Unmarshal([]byte(req.Body), &item)
 	if err != nil {
-		http.Error(w, "Invalid cart item", http.StatusBadRequest)
-		return
+		return events.APIGatewayProxyResponse{
+			StatusCode: http.StatusBadRequest,
+			Body:       "Invalid cart item",
+		}, nil
 	}
 
+	// Call service layer
 	if err := services.AddToCart(item); err != nil {
-		http.Error(w, err.Error(), http.StatusBadRequest)
-		return
+		return events.APIGatewayProxyResponse{
+			StatusCode: http.StatusBadRequest,
+			Body:       err.Error(),
+		}, nil
 	}
 
-	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(map[string]string{
+	// Success response
+	responseBody, _ := json.Marshal(map[string]string{
 		"message": "Item added to cart",
 	})
+
+	return events.APIGatewayProxyResponse{
+		StatusCode: http.StatusOK,
+		Body:       string(responseBody),
+		Headers: map[string]string{
+			"Content-Type": "application/json",
+		},
+	}, nil
 }
