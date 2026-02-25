@@ -1,40 +1,64 @@
-# Mini E-Commerce Backend (Go + AWS Lambda)
+# Mini E-Commerce Portal (Golang + React)
 
 ## Project Overview
-This project is a mini e-commerce backend application built using Golang and deployed on AWS Lambda.  
-It demonstrates a serverless REST API architecture with proper layering and clean code structure.
+This project is a mini e-commerce portal developed as a full-stack application using **Golang** for the backend and **React** for the frontend.
 
-The backend supports:
-- Viewing products
-- Adding items to a cart
-- Viewing cart items
-- Performing a mock checkout
+It demonstrates:
+- A serverless backend deployed on AWS Lambda
+- A modern React single-page application
+- Proper separation of concerns
+- Clean architecture and RESTful API design
 
----
-
-## Architecture
-- **Language:** Golang  
-- **Compute:** AWS Lambda (custom runtime)  
-- **API Layer:** AWS API Gateway (REST API)  
-- **Architecture Pattern:** Controller → Service → Repository  
-- **Deployment Model:** Serverless  
+The application allows users to:
+- View a list of products
+- Add items to a shopping cart
+- View cart items
+- Proceed with a mocked checkout process
 
 ---
 
-## Request Flow
-Client
-→ API Gateway
-→ AWS Lambda
-→ Controller
-→ Service
-→ Repository
-→ JSON Response
+## Technology Stack
+
+### Backend
+- Language: Golang
+- Compute: AWS Lambda (custom runtime)
+- API Layer: AWS API Gateway (REST API)
+- Architecture Pattern: Controller → Service → Repository
+- Deployment Model: Serverless
+
+### Frontend
+- Framework: React
+- Routing: React Router DOM
+- State Management: React Context API
+- Bundler: Webpack (manual setup, no CRA)
+- Server: Node.js with Express
+- UI: Custom CSS (card-based layout)
 
 ---
 
-## Deployed API
+## System Architecture
+
+### Backend Request Flow
+Client  
+→ API Gateway  
+→ AWS Lambda  
+→ Controller  
+→ Service  
+→ Repository  
+→ JSON Response  
+
+### Frontend Flow
+User Interface (React)  
+→ REST API Calls (Axios)  
+→ AWS API Gateway  
+→ AWS Lambda  
+
+---
+
+## Deployed Backend API
 
 ### Base URL
+
 https://twpc6j9le4.execute-api.eu-north-1.amazonaws.com/prod
 
 
@@ -48,12 +72,16 @@ https://twpc6j9le4.execute-api.eu-north-1.amazonaws.com/prod
 | POST       | /checkout  | Perform checkout        |
 
 ### Example
+
 GET https://twpc6j9le4.execute-api.eu-north-1.amazonaws.com/prod/products
 
 
 ---
 
 ## Project Structure
+
+### Backend
+
 backend/
 ├── controllers/
 │ ├── ProductController.go
@@ -67,20 +95,41 @@ backend/
 └── go.mod
 
 
+### Frontend
+
+frontend/
+├── public/
+│ └── index.html
+├── src/
+│ ├── components/
+│ ├── pages/
+│ ├── context/
+│ ├── services/
+│ ├── styles.css
+│ ├── App.jsx
+│ └── index.jsx
+├── server/
+│ └── server.js
+├── webpack.config.js
+└── package.json
+
+
 ---
 
 ## AWS Lambda Configuration
-- **Runtime:** Amazon Linux 2 (custom runtime for Go)
-- **Architecture:** x86_64
-- **Handler:** main
-- **Deployment Type:** ZIP upload
-- **Logs:** Amazon CloudWatch Logs
+- Runtime: Amazon Linux 2 (custom runtime for Go)
+- Architecture: x86_64
+- Handler: main
+- Deployment Type: ZIP upload
+- Logs: Amazon CloudWatch Logs
 
 ---
 
-## Build Instructions (for AWS Lambda)
+## Build Instructions
 
+### Backend (AWS Lambda)
 Build the Go binary for Linux:
+
 GOOS=linux GOARCH=amd64 go build -o bootstrap
 
 
@@ -88,21 +137,53 @@ Zip the binary and upload it to AWS Lambda.
 
 ---
 
+### Frontend
+Install dependencies:
+
+npm install
+
+
+Build React application:
+
+npm run build
+
+
+Start Node server:
+
+npm start
+
+
+Frontend runs on:
+
+http://localhost:3000
+
+
+---
+
 ## Deployment Steps (High Level)
-1. Build Go binary for Linux  
-2. Zip the compiled binary  
-3. Upload ZIP to AWS Lambda  
-4. Create REST API using API Gateway  
-5. Connect API Gateway routes to Lambda  
-6. Deploy API to `prod` stage  
+
+### Backend
+1. Build Go binary for Linux
+2. Zip the compiled binary
+3. Upload ZIP to AWS Lambda
+4. Create REST API using API Gateway
+5. Connect API Gateway routes to Lambda
+6. Deploy API to `prod` stage
+
+### Frontend
+1. Bundle React app using Webpack
+2. Serve build files using Node.js (Express)
+3. Connect frontend to deployed backend APIs
 
 ---
 
 ## Learning Outcomes
-- Learned how to deploy Golang applications on AWS Lambda  
-- Understood API Gateway and Lambda integration  
-- Implemented layered backend architecture in Go  
-- Gained hands-on experience with serverless backend development  
+- Learned full-stack application development using Golang and React
+- Understood serverless backend deployment using AWS Lambda
+- Implemented REST APIs with proper layering
+- Integrated frontend with backend using REST APIs
+- Gained hands-on experience with Webpack and Node.js
+- Learned frontend-backend contract alignment and debugging
 
 ---
 
